@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Cumpleaños Mamá</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      width:100vw;height:100vh;overflow:hidden;
+      background:radial-gradient(ellipse at 50% 45%,#0c0928 0%,#040215 55%,#010008 100%);
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    @keyframes twinkle{0%,100%{opacity:.12}50%{opacity:1}}
+    @keyframes float{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-10px)}}
+    @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.15);opacity:1}}
+    @keyframes shoot{0%{opacity:1;left:0;top:0}100%{opacity:0;left:280px;top:110px}}
+    @keyframes moonGlow{0%,100%{filter:blur(3px);opacity:.85}50%{filter:blur(5px);opacity:1}}
+    @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes counterSpin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+
+    .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,2s) ease-in-out infinite;animation-delay:var(--dl,0s);}
+    .nebula{position:absolute;border-radius:50%;pointer-events:none;}
+    .shoot-s{position:absolute;width:80px;height:1.5px;background:linear-gradient(90deg,#fff,transparent);border-radius:2px;opacity:0;animation:shoot var(--sd,4s) ease-in infinite;animation-delay:var(--sdd,0s);}
+
+    .scene{position:relative;width:100vw;height:100vh;overflow:hidden;font-family:system-ui,sans-serif;}
+
+    .core-glow{
+      position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      width:130px;height:130px;border-radius:50%;
+      background:radial-gradient(circle,#fffbe8 0%,#ffd060 25%,#c97bff 60%,transparent 80%);
+      animation:pulse 3s ease-in-out infinite;
+      filter:blur(7px);
+      pointer-events:none;z-index:1;
+    }
+
+    .orbit-track{
+      position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      border-radius:50%;
+      border:1px dashed rgba(255,255,255,var(--op,.07));
+      pointer-events:none;
+    }
+
+    .orbiter{
+      position:absolute;
+      animation:spin var(--spd,20s) linear infinite;
+      pointer-events:none;
+    }
+    .orbiter.rev{animation-direction:reverse;}
+
+    .frase-pill{
+      position:absolute;
+      background:rgba(20,10,50,.78);
+      border:0.5px solid var(--bc,rgba(200,150,255,.35));
+      border-radius:40px;
+      padding:7px 15px;
+      white-space:nowrap;
+      font-size:12px;
+      color:rgba(255,255,255,.9);
+      font-style:italic;
+      pointer-events:all;
+      cursor:default;
+      transition:background .2s,transform .2s;
+      animation:counterSpin var(--spd,20s) linear infinite;
+    }
+    .frase-pill.rev{animation-direction:reverse;}
+    .frase-pill:hover{background:rgba(50,20,90,.92);transform:scale(1.08);}
+
+    .moon-wrap{
+      position:absolute;
+      animation:spin var(--moon-spd,50s) linear infinite;
+    }
+    .moon{
+      position:absolute;
+      width:42px;height:42px;border-radius:50%;
+      background:radial-gradient(circle at 35% 35%,#fff9e0,#e8d5a0 42%,#c8b070 80%);
+      box-shadow:inset -6px -4px 0 0 rgba(0,0,0,.18);
+      animation:moonGlow 4s ease-in-out infinite, counterSpin var(--moon-spd,50s) linear infinite;
+    }
+    .moon::before{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.12);top:9px;left:20px;}
+    .moon::after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(0,0,0,.1);top:20px;left:9px;}
+
+    .center-msg{
+      position:absolute;top:50%;left:50%;
+      text-align:center;
+      pointer-events:none;
+      z-index:20;
+      animation:float 4s ease-in-out infinite;
+    }
+    .lbl-top{font-size:11px;color:#c9aaff;letter-spacing:3px;text-transform:uppercase;margin-bottom:7px;opacity:.8;}
+    .lbl-main{font-size:26px;font-weight:500;color:#fff;text-shadow:0 0 28px #c97bff,0 0 65px #5533bb;line-height:1.2;margin-bottom:4px;}
+    .lbl-name{font-size:32px;font-weight:500;background:linear-gradient(90deg,#ffd480,#ff9de2,#c97bff,#7eb6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="nebula" style="width:380px;height:240px;top:3%;left:-6%;background:#5522bb;filter:blur(65px);opacity:.15;"></div>
+  <div class="nebula" style="width:300px;height:210px;top:50%;right:-30px;background:#aa2299;filter:blur(58px);opacity:.14;"></div>
+  <div class="nebula" style="width:260px;height:190px;bottom:2%;left:28%;background:#2244cc;filter:blur(52px);opacity:.13;"></div>
+  <div class="core-glow"></div>
+  <div id="orbits"></div>
+  <div class="center-msg">
+    <p class="lbl-top">Con todo el amor del universo</p>
+    <div class="lbl-main">Feliz Cumpleaños</div>
+    <span class="lbl-name">Mamá</span>
+  </div>
+</div>
+
+<script>
+const scene=document.getElementById('scene');
+const orbitsEl=document.getElementById('orbits');
+
+for(let i=0;i<180;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()*2.3+.3;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${1.5+Math.random()*3}s;--dl:${Math.random()*4}s;`;
+  scene.appendChild(s);
+}
+for(let i=0;i<5;i++){
+  const sh=document.createElement('div');
+  sh.className='shoot-s';
+  sh.style.cssText=`top:${5+Math.random()*30}%;left:${5+Math.random()*25}%;--sd:${3+Math.random()*2}s;--sdd:${i*2.3+Math.random()}s;`;
+  scene.appendChild(sh);
+}
+
+const frases=[
+  {txt:"Eres mi estrella más brillante",col:"#ffd480"},
+  {txt:"Gracias por tu amor infinito",col:"#ff9de2"},
+  {txt:"Mi refugio eres tú, mamá",col:"#c97bff"},
+  {txt:"Tu sonrisa ilumina mi mundo",col:"#7eb6ff"},
+  {txt:"Eres valiente, fuerte y hermosa",col:"#ffd480"},
+  {txt:"Cada día aprendo de ti",col:"#ff9de2"},
+  {txt:"Tu abrazo es mi hogar",col:"#c97bff"},
+  {txt:"Gracias por nunca soltarme",col:"#7eb6ff"},
+  {txt:"Eres magia pura, mamá",col:"#ffd480"},
+  {txt:"El universo te celebra hoy",col:"#ff9de2"},
+  {txt:"Tu amor no tiene límites",col:"#c97bff"},
+  {txt:"Eres mi mayor inspiración",col:"#7eb6ff"},
+  {txt:"Hoy y siempre, te adoro",col:"#ffd480"},
+  {txt:"Eres la luz de mi vida",col:"#ff9de2"},
+  {txt:"Gracias por existir, mamá",col:"#c97bff"},
+  {txt:"Tu fuerza me hace crecer",col:"#7eb6ff"},
+  {txt:"Eres infinita como el cosmos",col:"#ffd480"},
+  {txt:"Mi primer amor fuiste tú",col:"#ff9de2"},
+  {txt:"Que seas muy feliz hoy",col:"#c97bff"},
+  {txt:"Eres constelación de amor",col:"#7eb6ff"},
+  {txt:"Te llevo siempre en mi corazón",col:"#ffd480"},
+  {txt:"Gracias por todo lo que eres",col:"#ff9de2"},
+  {txt:"Eres la mejor mamá del universo",col:"#c97bff"},
+];
+
+function build(){
+  orbitsEl.innerHTML='';
+  const sw=window.innerWidth;
+  const sh=window.innerHeight;
+  const minDim=Math.min(sw,sh);
+
+  const radii=[minDim*.16, minDim*.28, minDim*.40, minDim*.50];
+  const speeds=["28s","22s","38s","30s"];
+  const revs=[false,true,false,true];
+  const opacities=[.12,.10,.08,.06];
+  const groups=[[],[],[],[]];
+  frases.forEach((f,i)=>groups[i%4].push(f));
+
+  radii.forEach((r,ri)=>{
+    const track=document.createElement('div');
+    track.className='orbit-track';
+    track.style.cssText=`width:${r*2}px;height:${r*2}px;--op:${opacities[ri]};`;
+    orbitsEl.appendChild(track);
+
+    const ring=document.createElement('div');
+    ring.className='orbiter'+(revs[ri]?' rev':'');
+    ring.style.cssText=`--spd:${speeds[ri]};top:50%;left:50%;width:${r*2}px;height:${r*2}px;margin-left:${-r}px;margin-top:${-r}px;`;
+    orbitsEl.appendChild(ring);
+
+    const items=groups[ri];
+    items.forEach((f,fi)=>{
+      const angle=(fi/items.length)*360;
+      const rad=angle*Math.PI/180;
+      const px=r+r*Math.cos(rad);
+      const py=r+r*Math.sin(rad);
+
+      const pill=document.createElement('div');
+      pill.className='frase-pill'+(revs[ri]?' rev':'');
+      pill.style.cssText=`--spd:${speeds[ri]};--bc:${f.col}55;color:${f.col};left:${px}px;top:${py}px;transform-origin:0 0;`;
+      pill.textContent=f.txt;
+      ring.appendChild(pill);
+    });
+  });
+
+  const moonR=radii[1]*0.75;
+  const moonWrap=document.createElement('div');
+  moonWrap.className='moon-wrap';
+  moonWrap.style.cssText=`--moon-spd:50s;top:50%;left:50%;width:${moonR*2}px;height:${moonR*2}px;margin-left:${-moonR}px;margin-top:${-moonR}px;`;
+  const moon=document.createElement('div');
+  moon.className='moon';
+  moon.style.cssText=`left:${moonR*2-21}px;top:${moonR-21}px;--moon-spd:50s;`;
+  moonWrap.appendChild(moon);
+  orbitsEl.appendChild(moonWrap);
+
+  orbitsEl.style.cssText='position:absolute;inset:0;';
+}
+
+build();
+window.addEventListener('resize',build);
+</script>
+</body>
+</html>
